@@ -1,5 +1,6 @@
 {
   "name": "dev-workflow",
+  "license": "MIT",
   "description": "Explore, plan, build, commit and review code in any repository, with adapters per stack",
   "author": { "name": "andreshere00" }
 }

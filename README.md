@@ -45,3 +45,7 @@ its own.
 
 See [the project settings](docs/project-settings.md) for what a repository can declare.
 [AGENTS.md](AGENTS.md) explains how to add a skill or an adapter.
+
+## License
+
+[MIT](LICENSE)
