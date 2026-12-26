@@ -1,0 +1,12 @@
+{
+  "name": "andreshere00-skills",
+  "description": "Agent-agnostic, repository-agnostic skills for software development",
+  "owner": { "name": "andreshere00" },
+  "plugins": [
+    {
+      "name": "dev-workflow",
+      "source": "./plugins/dev-workflow",
+      "description": "Explore, plan, build, commit and review code in any repository, with adapters per stack"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "dev-workflow",
+  "version": "0.1.0",
+  "description": "Explore, plan, build, commit and review code in any repository, with adapters per stack",
+  "skills": "./skills/"
+}
