@@ -1,7 +1,7 @@
 # Agent skills
 
-Marketplace of skills that must work with any agent and in any repository. Everything here is written
-in English.
+Marketplace of skills that must work with any agent and in any repository, and of the agents that use
+them. Everything here is written in English.
 
 ## Structure
 
@@ -11,6 +11,8 @@ in English.
 plugins/<plugin>/
   .claude-plugin/plugin.json
   .codex-plugin/plugin.json
+  agents/<agent>.md                 Claude Code agent, and source of the Codex one
+  codex-agents/<agent>.toml         Codex agent: edit only its model and effort by hand
   skills/<skill>/
     SKILL.md                        core: procedure and adapter table
     adapters/<stack>.md             commands and rules of one stack or service
@@ -18,7 +20,7 @@ plugins/<plugin>/
     scripts/                        tools the skill runs
 ```
 
-## Rules
+## Rules for skills
 
 - **Agent-agnostic.** Only frontmatter fields of the
   [specification](https://agentskills.io/specification). Name actions ("ask the user"), not the tools
@@ -40,6 +42,20 @@ plugins/<plugin>/
 
 `build` and `pr-review` cover the same stacks: add the adapter to both.
 
+## Agents
+
+An agent is a model, its tools, its skills and short instructions with its role and limits.
+
+- Procedures, adapters and references go in a skill, never in the agent.
+- The instructions follow the rules for skills: no tools of one agent and no project data. What is
+  specific to Claude Code goes in the frontmatter.
+- In the frontmatter, name skills and agents with the plugin prefix (`dev-workflow:build`).
+- Keep `Skill` in `tools`: an agent run as the main one can start without its skills loaded.
+- Claude Code ignores `hooks`, `mcpServers` and `permissionMode` in the agents of a plugin.
+- To add one, create both files, the TOML with only `model` and `model_reasoning_effort`, and run
+  `uv run --script scripts/sync_agents.py`, which writes the rest. Pre-commit runs it too. Update the
+  table in [README.md](README.md).
+
 ## Add a plugin
 
 Create the folder with both manifests and list it in both catalogs.
@@ -47,7 +63,8 @@ Create the folder with both manifests and list it in both catalogs.
 ## Release
 
 Claude Code takes the commit as the version. Codex uses `version` in `.codex-plugin/plugin.json`:
-raise it in every change to a skill of the plugin.
+raise it in every change to a skill of the plugin. Codex agents are not part of the plugin: users copy
+them again.
 
 ## Before committing
 

@@ -99,6 +99,10 @@ def main() -> int:
                 problems.append(f"{path} does not exist")
             elif read_json(path)["name"] != plugin:
                 problems.append(f"{path}: name differs from its folder")
+        for agent in sorted((ROOT / "plugins" / plugin / "agents").glob("*.md")):
+            body = agent.read_text(encoding="utf-8").split("\n---\n", 1)[-1]
+            if found := AGENT_ONLY.search(body):
+                problems.append(f"{plugin}/{agent.name}: '{found[0]}' only works in one agent")
         for folder in sorted((ROOT / "plugins" / plugin / "skills").iterdir()):
             if folder.is_dir():
                 count += 1
