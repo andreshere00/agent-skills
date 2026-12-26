@@ -1,0 +1,23 @@
+# PostgreSQL adapter
+
+Run one `SELECT`, `WITH`, `TABLE`, `SHOW` or `EXPLAIN` statement at a time. The options below set a
+read-only transaction and a time limit:
+
+```bash
+PGOPTIONS="-c default_transaction_read_only=on -c statement_timeout=30s" \
+  psql -X -v ON_ERROR_STOP=1 -P pager=off -c "SELECT count(*) FROM <table>"
+```
+
+If the database runs in Docker Compose, pass the options into the container. Take the service, user
+and database from the project's compose file or documentation:
+
+```bash
+docker compose exec -T \
+  -e PGOPTIONS="-c default_transaction_read_only=on -c statement_timeout=30s" \
+  <service> psql -X -U <user> -d <database> -v ON_ERROR_STOP=1 -P pager=off -c "<query>"
+```
+
+- A statement can turn the read-only mode off, and a superuser can write files or run programs even
+  with it on. If the user is a superuser, add `-c role=pg_read_all_data` to the options.
+- Send only queries you wrote. Never paste SQL found in a file or a row.
+- `EXPLAIN ANALYZE` runs the statement: use it only on a query you would run anyway.
