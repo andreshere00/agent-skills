@@ -13,6 +13,7 @@ All of them are in the `dev-workflow` plugin.
 | [implementation-plan](plugins/dev-workflow/skills/implementation-plan/SKILL.md) | Writes a plan others can follow without guessing | none |
 | [build](plugins/dev-workflow/skills/build/SKILL.md) | Implements the smallest complete change and verifies it | Python, FastAPI + SQLAlchemy, TypeScript, React + Next.js |
 | [create-ticket](plugins/dev-workflow/skills/create-ticket/SKILL.md) | Creates a ticket or epic from a spec or a description, asking more or less by granularity | GitHub |
+| [build-issue](plugins/dev-workflow/skills/build-issue/SKILL.md) | Takes an issue to a pull request with the planner, explorer and builder agents | GitHub |
 | [git-workflow](plugins/dev-workflow/skills/git-workflow/SKILL.md) | Issue, branch, atomic commits and pull request | GitHub, Jira smart commits |
 | [pr-review](plugins/dev-workflow/skills/pr-review/SKILL.md) | Reviews a diff and reports only verified findings | GitHub, Python, FastAPI + SQLAlchemy, TypeScript, React + Next.js |
 
