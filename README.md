@@ -43,6 +43,8 @@ settings:
 ```
 
 The limits are instructions, not a sandbox: `explorer` has a shell and is told to use it only to read.
+Claude Code ignores `hooks` in plugin agents, so the plugin ships no guard. A project that wants one adds
+its own hook to its settings, and its own database wrapper if `codebase-explore`'s `db_query.sh` does not fit.
 
 ## Install
 

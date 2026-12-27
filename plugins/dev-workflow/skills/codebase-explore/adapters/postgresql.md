@@ -1,7 +1,18 @@
 # PostgreSQL adapter
 
-Run one `SELECT`, `WITH`, `TABLE`, `SHOW` or `EXPLAIN` statement at a time. The options below set a
-read-only transaction and a time limit:
+Run one `SELECT`, `WITH`, `TABLE`, `SHOW` or `EXPLAIN` statement at a time. The bundled wrapper
+rejects anything else and sets a read-only role and transaction and a time limit. `<skill>` is the
+folder of `SKILL.md`:
+
+```bash
+"<skill>/scripts/db_query.sh" "SELECT count(*) FROM <table>"
+```
+
+It uses the local `psql`. Set `DB_QUERY_COMPOSE_SERVICE` to run inside a Docker Compose service, and
+`DB_QUERY_USER` and `DB_QUERY_NAME` for the user and database. Take them from the project's
+documentation, and prefer the wrapper over the raw commands below.
+
+Without the wrapper, the options below set a read-only transaction and a time limit:
 
 ```bash
 PGOPTIONS="-c default_transaction_read_only=on -c statement_timeout=30s" \
