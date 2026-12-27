@@ -1,7 +1,7 @@
 {
   "name": "dev-workflow",
   "license": "MIT",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Explore, plan, build, commit and review code in any repository, with adapters per stack",
   "skills": "./skills/"
 }

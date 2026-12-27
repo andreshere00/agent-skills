@@ -15,7 +15,7 @@ All of them are in the `dev-workflow` plugin.
 | [create-ticket](plugins/dev-workflow/skills/create-ticket/SKILL.md) | Creates a ticket or epic from a spec or a description, asking more or less by granularity | GitHub |
 | [build-issue](plugins/dev-workflow/skills/build-issue/SKILL.md) | Takes an issue to a pull request with the planner, explorer and builder agents | GitHub |
 | [git-workflow](plugins/dev-workflow/skills/git-workflow/SKILL.md) | Issue, branch, atomic commits and pull request | GitHub, Jira smart commits |
-| [pr-review](plugins/dev-workflow/skills/pr-review/SKILL.md) | Reviews a diff and reports only verified findings | GitHub, Python, FastAPI + SQLAlchemy, TypeScript, React + Next.js |
+| [pr-review](plugins/dev-workflow/skills/pr-review/SKILL.md) | Reviews a diff, with the agents if available, and reports only verified findings in a table | GitHub, Python, FastAPI + SQLAlchemy, TypeScript, React + Next.js |
 
 ## Agents
 
